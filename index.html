@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>YABATECH LoRa Classroom</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%231f6b4a'/%3E%3Cpath%20fill='%23fff'%20d='M8.5,8.5H15.5A3.5,3.5%200%200%201%2019,12V18A3.5,3.5%200%200%201%2015.5,21.5H12L6.2,25.4L7,21.5H8.5A3.5,3.5%200%200%201%205,18V12A3.5,3.5%200%200%201%208.5,8.5Z'/%3E%3Cpath%20fill='none'%20stroke='%23fff'%20stroke-width='2'%20stroke-linecap='round'%20d='M22.68,17.47A4,4%200%200%200%2022.68,11.53'/%3E%3Cpath%20fill='none'%20stroke='%23fff'%20stroke-width='2'%20stroke-linecap='round'%20d='M25.35,20.45A8,8%200%200%200%2025.35,8.55'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAUVBMVEX////x9vRJh2yBrJktdFbV4907fmEfa0rH2tJXkHePtaWryLtlmYO50cedvrDj7elzo47x9fPH2tHj7Oirx7u50MaBq5lzoo2dvq9lmYKPtaQmK0QOAAAACXBIWXMAAAsSAAALEgHS3X78AAAD8UlEQVR42u3c63qjIBAGYEQE1HiKSU/3f6HbPu1uJRUdger47Dc/t03zZoI4wLjCnDAE0EADDTTQQAMNNNBAAw000EADDTTQQAMNNNBAAw000EADDTTQiUO9vj3Lk6HfxEfc1JnQN/EZhToP+iIEVc0HbQVZvRGtS2rorehBkNV0tH66j2JLjPenLXLntctqKvq5ECFRPIcMj/e4x6PLUYTGWBLRufu6KhKtXkRMvKiQVIs+Cq0KERcFTf3wPoOOQMtRxMaoQ9TXcHR0nsNznQejryJFXIkVU0caIGvoSqSJiqaWGeWjrqC1SBV6awXyEWUQukmGronTdUVItdgp0fOpfn253p4e/q1YT/Uyuk2Ibn9edp8XeeEuVuR6qgW58oqN4cdf/3sDGKR/gMjNaClShvSO3sGdxrvF72cNXSVF59Sqv1/8ftbQdVJ0vVBAu+ppqi9b0TYp2j789cz7iaapbnihG+99RE0/z7HocfHmd/WNy/JQtFi+ZHrPtFXxQrs3P2fe6/yj6mi0Wz/nni+BGdqtn61n/iiZoU05/bmar9Qu3NDOW/Tzg7pih9ae+4hdqsSPRjszyHxRbPmh8/l1QrX0usPRen6eKFmjzSnRdnaeAHovtF5axyPT/w/6jLPHKefpfn5nJGeNbuZ/oeJcexCqvIYduvast0bG9XTp2QxWi2dzB68Rp9V04dkT4bZGvPpW4y3f1fht+tNMzQ/pghe68u4Ey+Ud6gPRzkUoOt+xCa+9PP+uqXNsYlihnQOdxref2vBC+08CipUOigPRE1qmfTVUpnihvyePTM4e1XkPendEF74t0wdzHneO+LtnLkZ+DpDM3RbVg1i8sxyMNipvOpurhVt7wNl4mxTdbm8aswFdCH1SdE/qUonu99BJ0ZQ2FTUQEr3ShdAlNHfbO69kEDoXv3eev26uwrrFnPPeuMjUVnMR2peXbv6oNndaylB0slQTEn0nDyexqeUsPC6r5p7eXbbaAdnudWOxxAFNapBtdmrKc+fHyE51Fa9uKP2x06snk9HPBNS7FB2WbKa1119i5pDsQjJPLsQ1M/GZABWe7JbYXP+d6lUz+ekL3YbUIV214aGRr8xYnfLZLZnXli7vbJ1Lsy3e36G6JHxKzqYYAGbn5xG9rbJdaQxTtLdVtlaGLbqPm86OQbfhd7rj0JZPmuloRmkmoyWjNJPRPaM0k9EtozST0ZZRmsloTmmmoqfnUFaZc6C/N5qy3JiToP8tAaw2p0EXnNJMRbNKMxFdskozEZ2zSjN534NTmonoglWaqcPDGPxHO0ADDTTQQAMNNNBAAw000EADDTTQQAMNNNBAAw000EAziD8Pg7xz0GIq3QAAAABJRU5ErkJggg==">
+<style>
+/* 3 colours: green accent, ink, red for problems. Spacing 4/8/12/16/24. Tap targets 44px+. */
+:root{--a:#1f6b4a;--ink:#17211c;--mut:#5d6963;--bg:#f3f5f4;--ln:#dde3e0;--bad:#b42318}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;height:100vh;height:100dvh}
+button,textarea,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+header{background:#fff;border-bottom:1px solid var(--ln)}
+.hd{display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 8px 6px 16px}
+.titles{flex:1;min-width:0}
+h1{font-size:18px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+h2{font-size:17px;margin-bottom:12px}
+.pill{display:flex;align-items:center;gap:8px;min-height:44px;max-width:52%;padding:4px 12px;border-radius:99px;font-size:12px;line-height:1.25;color:var(--mut);text-align:left}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#aab3ae;flex:none}
+.on .dot,.dot.on{background:#22a06b}.off .dot{background:var(--bad)}
+.lost{background:#fdecea;color:var(--bad);font-size:13px;padding:8px 16px}
+.hint{display:flex;align-items:center;gap:8px;background:#e7f3ec;color:var(--ink);font-size:14px;line-height:1.4;padding:8px 8px 8px 16px;border-bottom:1px solid #cfe3d7}
+.hint p{flex:1}
+.hintx{flex:none;min-height:44px;padding:0 12px;border-radius:10px;font-weight:650;color:var(--a);font-size:14px}
+main{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+main>*{flex:none}
+.card{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:12px 16px}
+[data-x]{cursor:pointer}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere}
+.cl .txt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sum{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:13px;color:var(--mut)}
+.ok{color:var(--a);font-weight:600}
+.tm{margin-left:auto}
+.ico{width:20px;height:20px;flex:none;display:block;fill:currentColor}
+.rx .ico{width:24px;height:24px}
+.ib .ico,#snd .ico{width:20px;height:20px}
+.rc .ico,.rpl .ico,.lnk .ico,.mut .ico,.lbl .ico{width:18px;height:18px}
+.rc{display:inline-flex;align-items:center;gap:4px}
+.who{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:8px;font-size:13px;color:var(--ink);line-height:1.4}.who .tm{margin-left:auto;flex:none}
+.rpl{display:inline-flex;align-items:center;gap:4px;color:var(--a);font-weight:650;font-size:13px;min-height:32px;padding:0}
+.det{border-top:1px solid var(--ln);margin-top:12px;padding-top:8px;font-size:14px}
+.det .lbl{margin:8px 0 4px}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px}
+.rw .rc{gap:8px;color:var(--mut);flex-wrap:wrap;justify-content:flex-end;text-align:right}
+.rep{font-size:14px;background:var(--bg);border-radius:8px;padding:8px 12px;margin-top:8px;overflow-wrap:anywhere}
+.rmeta{font-size:12px;color:var(--mut);margin-bottom:2px}
+.pend{opacity:.6}.fail{border-color:var(--bad)}.fail .sum{color:var(--bad)}
+.act{display:flex;gap:8px;margin-top:12px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ln);background:#fff;font-weight:600;font-size:14px}
+.pri{background:var(--a);border-color:var(--a);color:#fff}
+.act .btn{flex:1}
+.older{align-self:center}
+.empty{margin:auto;text-align:center;color:var(--mut);max-width:280px;padding:24px 8px}
+.emptyt{font-size:17px;font-weight:650;color:var(--ink);margin-bottom:8px}
+.lbl{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin:8px 4px 0}
+.hero{padding:16px}
+.hero .lbl{margin:0 0 8px}
+.hero .txt{font-size:20px;line-height:1.4}
+.rx{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.rx button{min-height:64px;border:1px solid var(--ln);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600}
+.rx .sel{background:var(--a);border-color:var(--a);color:#fff}
+.sm button{min-height:48px}
+.lnk{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;color:var(--a);font-weight:600;font-size:14px}
+footer{position:relative;background:#fff;border-top:1px solid var(--ln);display:flex;align-items:flex-end;gap:8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.ib{min-width:44px;min-height:44px;padding:2px 6px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;flex:none;color:var(--mut);font-size:10px;font-weight:650}
+#snd{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 14px;border-radius:22px;background:var(--a);color:#fff;font-weight:650;font-size:14px;flex:none}
+#snd:disabled{background:#d5ddd8;color:#4a5852}
+textarea,input,select{width:100%;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;background:var(--bg);outline:0;min-height:44px}
+textarea{resize:none}
+#box{flex:1;border-radius:22px;padding:10px 16px;max-height:132px}
+textarea:focus,input:focus{border-color:var(--a);background:#fff}
+#cnt{position:absolute;right:96px;top:-22px;font-size:12px;color:var(--mut);background:#fff;padding:0 8px;border-radius:8px}
+#cnt.bad{color:var(--bad);font-weight:600}
+.sh{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;z-index:9}
+.shp{background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
+.li{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:48px;border-bottom:1px solid var(--ln);text-align:left}
+.mut{color:var(--mut);font-size:13px}
+.shp p{margin-top:12px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+#toast{position:fixed;left:16px;right:16px;bottom:88px;max-width:360px;margin:0 auto;background:var(--ink);color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;text-align:center;z-index:10}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
+<symbol id="ico-received" viewBox="0 0 24 24"><title>Received</title>
+<path fill-rule="evenodd" d="M4.6,5.6H19.4A2.2,2.2 0 0 1 21.6,7.8V16.6A2.2,2.2 0 0 1 19.4,18.8H4.6A2.2,2.2 0 0 1 2.4,16.6V7.8A2.2,2.2 0 0 1 4.6,5.6ZM4.517,9.094L11.317,14.294A1.125,1.125 0 0 0 12.683,14.294L19.483,9.094A1.125,1.125 0 1 1 18.117,7.306L11.317,12.506A1.125,1.125 0 0 1 12.683,12.506L5.883,7.306A1.125,1.125 0 1 1 4.517,9.094Z"/>
+</symbol>
+<symbol id="ico-seen" viewBox="0 0 24 24"><title>Seen</title>
+<path fill-rule="evenodd" d="M2.6,12C4.6,7.3 7.8,5 12,5C16.2,5 19.4,7.3 21.4,12C19.4,16.7 16.2,19 12,19C7.8,19 4.6,16.7 2.6,12ZM8.85,12A3.15,3.15 0 1 0 15.15,12A3.15,3.15 0 1 0 8.85,12Z"/>
+</symbol>
+<symbol id="ico-understood" viewBox="0 0 24 24"><title>Understood</title>
+<path d="M4.95,11.6L4.95,11.6A1.11,1.11 0 0 0 6.348,10.359L6.956,5.25A2.1,2.1 0 0 1 9.246,3.479L9.524,3.517A2.1,2.1 0 0 1 11.312,5.875L10.852,9.189A2.1,2.1 0 0 0 12.428,11L18.1,11A2.1,2.1 0 0 1 20.2,13.1L20.2,18.1A2.1,2.1 0 0 1 18.1,20.2L5.7,20.2A2.1,2.1 0 0 1 3.6,18.1L3.6,12.85A1.25,1.25 0 0 1 4.85,11.6Z"/>
+</symbol>
+<symbol id="ico-question" viewBox="0 0 24 24"><title>Question</title>
+<path fill-rule="evenodd" d="M6,2.6H18A3.2,3.2 0 0 1 21.2,5.8V13.6A3.2,3.2 0 0 1 18,16.8H9.6L4.8,21.3L5.4,16.8H6A3.2,3.2 0 0 1 2.8,13.6V5.8A3.2,3.2 0 0 1 6,2.6ZM10.248,8.368L10.22,7.454A1.2,1.2 0 0 1 10.181,7.795L10.412,6.91A1.2,1.2 0 0 1 10.279,7.226L10.751,6.443A1.2,1.2 0 0 1 10.534,6.709L11.208,6.091A1.2,1.2 0 0 1 10.925,6.284L11.746,5.882A1.2,1.2 0 0 1 11.42,5.987L12.321,5.834A1.2,1.2 0 0 1 11.978,5.843L12.886,5.951A1.2,1.2 0 0 1 12.555,5.862L13.396,6.222A1.2,1.2 0 0 1 13.103,6.044L13.807,6.627A1.2,1.2 0 0 1 13.577,6.373L14.087,7.131A1.2,1.2 0 0 1 13.939,6.822L14.214,7.695A1.2,1.2 0 0 1 14.158,7.356L14.175,8.27A1.2,1.2 0 0 1 14.218,7.93L13.976,8.812A1.2,1.2 0 0 1 14.113,8.498L13.631,9.275A1.2,1.2 0 0 1 13.689,9.19L11.237,12.483A1.2,1.2 0 1 1 13.163,13.917L15.614,10.623A1.2,1.2 0 0 0 15.671,10.539L16.153,9.762A1.2,1.2 0 0 0 16.29,9.447L16.532,8.566A1.2,1.2 0 0 0 16.575,8.225L16.558,7.311A1.2,1.2 0 0 0 16.503,6.973L16.228,6.101A1.2,1.2 0 0 0 16.079,5.792L15.568,5.033A1.2,1.2 0 0 0 15.338,4.779L14.634,4.195A1.2,1.2 0 0 0 14.342,4.017L13.501,3.656A1.2,1.2 0 0 0 13.17,3.567L12.262,3.459A1.2,1.2 0 0 0 11.919,3.468L11.018,3.621A1.2,1.2 0 0 0 10.691,3.726L9.87,4.128A1.2,1.2 0 0 0 9.587,4.321L8.912,4.939A1.2,1.2 0 0 0 8.695,5.204L8.223,5.988A1.2,1.2 0 0 0 8.09,6.304L7.859,7.188A1.2,1.2 0 0 0 7.821,7.529L7.849,8.443A1.2,1.2 0 1 1 10.248,8.368ZM10.9,16.7A1.3,1.3 0 1 0 13.5,16.7A1.3,1.3 0 1 0 10.9,16.7Z"/>
+</symbol>
+<symbol id="ico-repeat" viewBox="0 0 24 24"><title>Please repeat</title>
+<path d="M6.608,4.3A9.4,9.4 0 1 0 14.905,3.06L14.07,5.628A6.7,6.7 0 1 1 8.157,6.512ZM6.033,5.406A1.35,1.35 0 1 0 8.733,5.406A1.35,1.35 0 1 0 6.033,5.406ZM15.629,4.715L9.725,6.056L11.641,0.16Z"/>
+</symbol>
+<symbol id="ico-waiting" viewBox="0 0 24 24"><title>Waiting</title>
+<path fill-rule="evenodd" d="M2.4,12A9.6,9.6 0 1 0 21.6,12A9.6,9.6 0 1 0 2.4,12ZM4.75,12A7.25,7.25 0 1 0 19.25,12A7.25,7.25 0 1 0 4.75,12Z"/><path d="M10.65,12A1.35,1.35 0 1 0 13.35,12A1.35,1.35 0 1 0 10.65,12ZM11.004,12.575L13.004,16.039A1.15,1.15 0 1 1 14.996,14.889L12.996,11.425A1.15,1.15 0 1 1 11.004,12.575ZM12.996,12.575L15.796,7.725A1.15,1.15 0 1 1 13.804,6.575L11.004,11.425A1.15,1.15 0 1 1 12.996,12.575Z"/>
+</symbol>
+<symbol id="ico-reply" viewBox="0 0 24 24"><title>Reply</title>
+<path d="M20.048,17.678L20.448,11.278A1.25,1.25 0 0 0 20.446,11.102L20.387,10.351A1.25,1.25 0 0 0 20.356,10.157L20.181,9.425A1.25,1.25 0 0 0 20.12,9.238L19.832,8.542A1.25,1.25 0 0 0 19.743,8.368L19.349,7.726A1.25,1.25 0 0 0 19.234,7.567L18.745,6.994A1.25,1.25 0 0 0 18.606,6.855L18.033,6.366A1.25,1.25 0 0 0 17.874,6.251L17.232,5.857A1.25,1.25 0 0 0 17.058,5.768L16.362,5.48A1.25,1.25 0 0 0 16.175,5.419L15.443,5.244A1.25,1.25 0 0 0 15.249,5.213L14.498,5.154A1.25,1.25 0 0 0 14.4,5.15L8,5.15A1.25,1.25 0 1 1 8,7.65L14.4,7.65A1.25,1.25 0 0 1 14.302,7.646L15.053,7.705A1.25,1.25 0 0 1 14.859,7.675L15.591,7.85A1.25,1.25 0 0 1 15.405,7.79L16.101,8.078A1.25,1.25 0 0 1 15.926,7.989L16.568,8.383A1.25,1.25 0 0 1 16.41,8.267L16.982,8.756A1.25,1.25 0 0 1 16.844,8.618L17.333,9.19A1.25,1.25 0 0 1 17.217,9.032L17.611,9.674A1.25,1.25 0 0 1 17.522,9.499L17.81,10.195A1.25,1.25 0 0 1 17.75,10.009L17.925,10.741A1.25,1.25 0 0 1 17.895,10.547L17.954,11.298A1.25,1.25 0 0 1 17.952,11.122L17.552,17.522A1.25,1.25 0 1 1 20.048,17.678ZM17.55,17.6A1.25,1.25 0 1 0 20.05,17.6A1.25,1.25 0 1 0 17.55,17.6ZM3.1,6.4L8.1,3.4L8.1,9.4Z"/>
+</symbol>
+<symbol id="ico-quick" viewBox="0 0 24 24"><title>Quick</title>
+<path d="M13.574,2.831L13.574,2.831A1.15,1.15 0 0 0 13.402,2.766L6.345,12.237A1.15,1.15 0 0 0 6.577,12.7L10.122,12.7A1.15,1.15 0 0 1 10.769,13.547L8.667,21.256A1.15,1.15 0 0 0 8.763,21.306L17.855,10.509A1.15,1.15 0 0 0 17.665,10.1L14.063,10.1A1.15,1.15 0 0 1 13.084,9.041Z"/>
+</symbol>
+<symbol id="ico-send" viewBox="0 0 24 24"><title>Send</title>
+<path fill-rule="evenodd" d="M3.2,10.9L21.4,3.3L15.1,20.9L11.15,13.65ZM12.962,13.381L16.562,9.881A0.95,0.95 0 1 1 15.238,8.519L11.638,12.019A0.95,0.95 0 1 1 12.962,13.381Z"/>
+</symbol>
+</svg>
+<header>
+<div class="hd"><div class="titles"><h1 id="ttl">Broadcast</h1><p class="sub" id="sub">YABATECH LoRa Classroom</p></div><button id="st" class="pill" data-a="st" aria-haspopup="dialog"><span class="dot"></span><span id="stx">Connecting</span></button></div>
+<div id="hint" class="hint" hidden><p id="hintt"></p><button type="button" class="hintx" data-a="hint">Got it</button></div>
+<div id="lost" class="lost" hidden></div>
+</header>
+<main id="feed" aria-live="polite"></main>
+<footer id="bar" hidden>
+<button class="ib" data-a="quick" aria-label="Quick messages"><svg class="ico" aria-hidden="true"><use href="#ico-quick"/></svg>Quick</button>
+<textarea id="box" rows="1" placeholder="Type a message to all classrooms" aria-label="Announcement"></textarea>
+<span id="cnt" hidden></span>
+<button id="snd" aria-label="Send" disabled><svg class="ico" aria-hidden="true"><use href="#ico-send"/></svg>Send</button>
+</footer>
+<div id="sh" class="sh" hidden><div class="shp" role="dialog" aria-modal="true" id="shc"></div></div>
+<div id="toast" role="status" hidden></div>
+<script>
+(function(){
+"use strict";
+var BUILD="__BUILD__";             // replaced by make_header.py; detects a reflashed box
+var SHOW=50, KEEP=300;             // announcements drawn / events kept on the phone
+var C=["Received","Seen","Understood","Question","Please repeat"], SH=["","Seen","Understood","Question","Repeat"];
+var ICO=["received","seen","understood","question","repeat"];
+var QUICK=[["Class starts in 10 minutes","Lecture moved to Room 5","Test on Friday, read chapters 1 to 3","Class cancelled today"],
+           ["We are ready","Lecturer not in class yet","Please speak louder","Projector not working"]];
+var D=document,$=function(i){return D.getElementById(i)},feed=$("feed"),box=$("box"),snd=$("snd");
+var S={b:0,r:0,role:-1,nodes:[],items:[],tal:{},pend:[],shown:SHOW,online:null,fails:0,quiet:0,act:Date.now(),h:0,hm:0,open:{},mine:{},sheet:""};
+var cards={};
+var DEMO=location.protocol==="file:";
+var enc=window.TextEncoder?new TextEncoder():null;
+function bytes(s){return enc?enc.encode(s).length:unescape(encodeURIComponent(s)).length}
+function maxB(){return S.role>0?60:200}
+function ago(ms){if(ms==null||ms<0)return"never";var s=Math.round(ms/1e3);if(s<10)return"just now";if(s<60)return s+" s ago";var m=Math.round(s/60);return m<60?m+" min ago":Math.round(m/60)+" h ago"}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ico(n){return'<svg class="ico" aria-hidden="true"><use href="#ico-'+n+'"/></svg>'}
+function ic(c){return ico(ICO[c])}
+function name(id){return id?"Room "+id:"Lecturer box"}
+function toast(t){var e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},2800)}
+function hintKey(){return "lora-hint-"+(S.role>0?"1":"0")}
+function showHint(){
+  var hide=S.role<0;
+  try{if(localStorage.getItem(hintKey())==="1")hide=true}catch(e){}
+  $("hintt").textContent=S.role>0?"Tap a button to tell the lecturer how you feel about the message.":"Type a message and press Send. Rooms will tap a reaction.";
+  $("hint").hidden=hide;
+}
+/*DEMO*/
+// Demo: a fake box in the page. It keeps the same data as the sketch and answers
+// /state and /send with the same JSON, so the real client code is what gets tested.
+function makeDemo(){
+  var m=/rooms=(\d+)/.exec(location.search),R=Math.max(1,Math.min(8,m?+m[1]:2)),ro=/role=(\d)/.exec(location.search);ro=ro?+ro[1]:0;
+  var t0=Date.now(),rev=0,txId=0,boot=4242,nextId=1,ev=[],tal={},nodes=[];
+  function now(){return Date.now()-t0+6e5}
+  if(ro)nodes.push({id:0,seen:now()-2000,rssi:-74,snr:7.5});else for(var i=1;i<=R;i++)nodes.push({id:i,seen:now()-3000*i,rssi:-60-i*9,snr:9-i*1.5});
+  function heard(n){n.seen=now();n.rssi=Math.round(n.rssi+Math.random()*4-2);rev++}
+  function add(k,id,node,code,text){ev.push([++rev,k,now(),id,node,code,text||""]);if(ev.length>64)ev.shift()}
+  function react(id,node,code){var t=tal[id];if(!t)return;var r=t.c[node]||(t.c[node]=[0,0,0,0,0]);r[0]=1;if(code)r[code]++;heard(nodes[ro?0:node-1]);t.rev=rev+1;if(code)add(2,id,node,code);else rev++}
+  var ann=["Good morning. CSC 236 starts at 10am in Room 5.","Bring your lab notes for the LoRa practical.","Test on Friday covers chapters 1 to 3. Questions go to the class rep."],ai=0;
+  function annIn(){if(ai>=ann.length)return;var id=nextId++;add(0,id,0,0,ann[ai++]);tal[id]={rev:rev,c:{}};heard(nodes[0]);setTimeout(function(){react(id,ro,0)},ro*100+300)}
+  if(ro){setTimeout(annIn,1200);setInterval(annIn,9000)}
+  setInterval(function(){heard(nodes[Math.floor(Math.random()*nodes.length)])},7000);
+  function wait(v){return new Promise(function(res){setTimeout(function(){res(v)},120)})}
+  return{
+    state:function(since){
+      if(since&&since===rev)return wait(null);
+      var o={b:boot,r:rev,role:ro,now:now(),pv:BUILD,h:182340,hm:171200,n:[],e:[],y:[]};
+      nodes.forEach(function(n){o.n.push([n.id,now()-n.seen,n.rssi,Math.round(n.snr*10)])});
+      ev.forEach(function(e){if(e[0]>since)o.e.push(e)});
+      for(var id in tal)if(tal[id].rev>since){var row=[+id];for(var k in tal[id].c)row.push([+k].concat(tal[id].c[k]));o.y.push(row)}
+      return wait(o)},
+    react:function(id,c){return wait().then(function(){react(id,ro,c);return{ok:1}})},
+    send:function(text){
+      if(ro)return wait().then(function(){var id=++txId;add(1,id,ro,0,text);return{ok:1,id:id,air:Math.round(25+bytes(text)*1.4)}});
+      return wait().then(function(){var id=nextId++;add(0,id,0,0,text);tal[id]={rev:rev,c:{}};
+        nodes.forEach(function(n){setTimeout(function(){react(id,n.id,0)},800+n.id*100)});
+        if(id===1){
+          setTimeout(function(){react(id,1,2)},2400);
+          if(R>1)setTimeout(function(){react(id,2,3)},3200);
+          if(R>1)setTimeout(function(){var n=nodes[1];heard(n);add(1,0,n.id,0,"Can we bring laptops?")},4000);
+        }else{
+          for(var i=0;i<3;i++)if(Math.random()<.6)(function(n,c,d){setTimeout(function(){react(id,n,c)},d)})(1+Math.floor(Math.random()*R),1+Math.floor(Math.random()*4),2500+i*1800);
+        }
+        return{ok:1,id:id,air:Math.round(41+bytes(text)*1.4)}})}
+  };
+}
+/*END DEMO*/
+// ---- Network: one small /state request; 204 means nothing changed ----
+function post(u,body){return fetch(u,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body})
+  .then(function(r){return r.json().catch(function(){return{ok:0,error:"HTTP "+r.status}}).then(function(j){if(!j.ok){var e=new Error(j.error||"HTTP "+r.status);e.busy=r.status===503;e.hard=true;throw e}return j})})}
+function get(url){
+  var c=window.AbortController?new AbortController():null,t=c&&setTimeout(function(){c.abort()},6000);
+  return fetch(url,{cache:"no-store",signal:c?c.signal:undefined}).then(function(r){clearTimeout(t);if(r.status===204)return null;if(!r.ok)throw new Error("HTTP "+r.status);return r.json()},function(e){clearTimeout(t);throw e})}
+var api=/*DEMO*/DEMO?makeDemo():/*END DEMO*/{
+  state:function(since){return get("/state?since="+since+"&b="+S.b)},
+  react:function(id,c){return post("/react","id="+id+"&c="+c)},
+  send:function(text,tok){return post("/send","msg="+encodeURIComponent(text)+"&c="+tok)}
+};
+
+// ---- Polling with back-off: 3 s when busy, up to 12 s when quiet, 30 s when hidden ----
+var pollT=0,polling=false;
+function schedule(ms){clearTimeout(pollT);pollT=setTimeout(poll,ms)}
+function nextDelay(){
+  if(D.hidden)return 30000;
+  if(S.online===false)return Math.min(15000,2000*Math.pow(2,Math.min(S.fails-1,3)));
+  return Date.now()-S.act<30000?3000:Math.min(12000,3000*Math.pow(1.5,Math.min(S.quiet,4)));
+}
+function poll(){
+  if(polling)return;polling=true;
+  api.state(S.r).then(function(o){setOnline(true);if(o){S.quiet=0;apply(o)}else{S.quiet++;draw()}},
+    function(){S.fails++;setOnline(false)}).then(function(){polling=false;schedule(nextDelay())});
+}
+D.addEventListener("visibilitychange",function(){if(!D.hidden)schedule(0)});
+
+function apply(o){
+  if(!DEMO&&o.pv&&o.pv!==BUILD&&BUILD.indexOf("BUILD")<0){location.replace("/?v="+o.pv);return}
+  if(o.b!==S.b){if(S.b){S.items=[];S.tal={};S.mine={}}S.b=o.b}  // box restarted: start fresh
+  if(o.role!==S.role)setRole(o.role|0);
+  var base=Date.now()-o.now;
+  S.r=o.r;S.h=o.h;S.hm=o.hm;S.act=Date.now();
+  S.nodes=o.n.map(function(n){return{id:n[0],at:n[1]<0?null:Date.now()-n[1],rssi:n[2],snr:n[3]/10}});
+  (o.e||[]).forEach(function(e){
+    var it={k:e[0],kind:e[1],at:base+e[2],id:e[3],node:e[4],code:e[5],text:e[6]};
+    if(it.kind===2)return;                      // reactions are already in the tallies
+    S.items.push(it);
+    var mine=S.role?it.kind===1&&it.node===S.role:it.kind===0;
+    if(mine)S.pend=S.pend.filter(function(p){return p.id!==it.id});
+  });
+  if(S.items.length>KEEP)S.items.splice(0,S.items.length-KEEP);
+  (o.y||[]).forEach(function(y){S.tal[y[0]]=y.slice(1)});
+  draw();
+}
+function tal(id){
+  var s=[0,0,0,0,0],by={};
+  (S.tal[id]||[]).forEach(function(r){by[r[0]]=r;for(var i=0;i<5;i++)s[i]+=r[i+1]});
+  return{s:s,by:by};
+}
+function roomsLine(t){
+  var parts=[];
+  S.nodes.forEach(function(n){
+    var row=t.by[n.id]||[],names=[];
+    for(var c=1;c<5;c++)if(row[c+1])names.push(ic(c)+" "+SH[c]);
+    if(names.length)parts.push(name(n.id)+" "+names.join(", "));
+  });
+  return parts.join(" · ");
+}
+function codesOf(row){
+  var v="";
+  for(var c=1;c<5;c++)if(row[c+1])v+='<span class="rc" aria-label="'+C[c]+(row[c+1]>1?" "+row[c+1]:"")+'">'+ic(c)+SH[c]+(row[c+1]>1?" "+row[c+1]:"")+"</span>";
+  return v;
+}
+
+// ---- Connection state ----
+function setOnline(ok){
+  if(ok)S.fails=0;
+  var was=S.online;S.online=ok;
+  var lost=$("lost");
+  if(!ok&&S.fails>=2){lost.hidden=false;lost.textContent="Can't reach the box. Check this phone is on the "+(S.role>0?"YABATECH_LoRa_R"+S.role:"YABATECH_LoRa_TX")+" Wi-Fi. Retrying. Messages will wait."}
+  else lost.hidden=true;
+  if(ok&&was!==true)pump();
+  status();
+}
+function nodeState(n){var a=n.at==null?null:Date.now()-n.at;return{a:a,on:a!=null&&a<30000,txt:a==null?"Not heard yet":(a<30000?"Connected":a<120000?"Idle":"Not connected")+", "+ago(a)}}
+function status(){
+  var p=$("st"),t,cls="";
+  if(S.online===false&&S.fails>=2){t="Not connected";cls="off"}
+  else if(S.online==null)t="Connecting";
+  else{
+    var on=S.nodes.filter(function(n){return nodeState(n).on}).length,N=S.nodes.length;
+    if(S.role>0){t=on?"Connected to lecturer":"Not connected to lecturer";cls=on?"on":"off"}
+    else if(!N){t="No classrooms connected";cls="off"}
+    else if(on===N){t=on+(N>1?" classrooms":" classroom")+" connected";cls="on"}
+    else{t=on+" of "+N+" classrooms connected";cls=on?"on":"off"}
+  }
+  p.className="pill "+cls;$("stx").textContent=t;
+  p.setAttribute("aria-label","Connection: "+t+". Open details");
+  if(S.sheet==="st")sheetSt();
+}
+
+// ---- Feed: build a list of cards, then patch only cards whose HTML changed ----
+function rx(id,small){
+  var row=tal(id).by[S.role]||[],h='<div class="rx'+(small?" sm":"")+'">';
+  for(var c=1;c<5;c++){var on=row[c+1]>0||S.mine[id+":"+c];
+    h+='<button data-a="r" data-v="'+id+","+c+'" class="'+(on?"sel":"")+'" aria-pressed="'+!!on+'" aria-label="'+C[c]+'">'+ic(c)+"<span>"+SH[c]+"</span></button>"}
+  return h+"</div>";
+}
+function repH(x){
+  var who=S.role&&x.node===S.role?"You":name(x.node);
+  return'<div class="rep"><div class="rmeta"><b>'+who+"</b> · "+ago(Date.now()-x.at)+"</div>"+esc(x.text)+"</div>";
+}
+function pendH(p,inline){
+  var st=p.st==="fail"?"Not sent: "+esc(p.err):p.st==="send"?"Sending...":p.st==="sent"?"Sent":S.online===false?"Waiting for connection":"Queued";
+  var act=p.st==="fail"?'<div class="act"><button class="btn" data-a="dc" data-v="'+p.tok+'">Discard</button><button class="btn pri" data-a="rt" data-v="'+p.tok+'">Retry</button></div>':"";
+  return inline?'<div class="rep'+(p.st==="fail"?"":" pend")+'"><div class="rmeta"><b>You</b></div>'+esc(p.text)+'<div class="mut">'+st+"</div>"+act+"</div>"
+    :'<div class="txt">'+esc(p.text)+'</div><div class="sum"><span>'+st+"</span></div>"+act;
+}
+function annH(a,r){
+  var t=tal(a.id),s=t.s,N=Math.max(S.nodes.length,1),open=S.open[a.id];
+  var h='<div class="txt">'+esc(a.text)+'</div><div class="sum"><span class="rc ok" aria-label="Received by '+s[0]+" of "+N+' rooms">'+ic(0)+s[0]+" of "+N+" received</span>";
+  [1,2,3,4].filter(function(c){return s[c]}).sort(function(x,y){return s[y]-s[x]}).slice(0,3).forEach(function(c){
+    h+='<span class="rc" aria-label="'+C[c]+" "+s[c]+'">'+ic(c)+SH[c]+" "+s[c]+"</span>"});
+  if(r.length)h+='<button type="button" class="rpl" data-a="reps" data-v="'+a.id+'">'+ico("reply")+r.length+(r.length>1?" replies":" reply")+"</button>";
+  var when=ago(Date.now()-a.at),who=(!open)&&roomsLine(t);
+  h+="</div>";
+  h+='<div class="who">'+(who||"")+'<span class="tm">'+when+"</span></div>";
+  if(open){
+    h+='<div class="det"><div class="lbl">Classrooms</div>';
+    S.nodes.forEach(function(n){var row=t.by[n.id]||[];
+      h+='<div class="rw"><span>'+name(n.id)+'</span><span class="rc">'+(row[1]?'<span class="rc ok" aria-label="Received">'+ic(0)+"Received</span>"+codesOf(row):'<span class="mut rc">'+ico("waiting")+"Waiting</span>")+"</span></div>"});
+    if(r.length){h+='<div class="lbl">'+ico("reply")+"Replies</div>";r.forEach(function(x){h+=repH(x)})}
+    h+='<div class="mut">Message #'+a.id+"</div></div>";
+  }
+  return h;
+}
+function heroH(a,r){
+  var h='<div class="lbl">Latest from the lecturer &middot; '+ago(Date.now()-a.at)+'</div><div class="txt">'+esc(a.text)+"</div>"+rx(a.id);
+  r.forEach(function(x){h+=repH(x)});
+  S.pend.forEach(function(p){h+=pendH(p,1)});
+  return h+'<button class="lnk" data-a="reply">'+ico("reply")+'Reply to the lecturer</button>';
+}
+function earlyH(a,r){
+  var row=tal(a.id).by[S.role]||[],mine="";
+  for(var c=1;c<5;c++)if(row[c+1])mine+='<span class="rc">'+ic(c)+SH[c]+"</span>";
+  var h='<div class="txt">'+esc(a.text)+'</div><div class="sum">'+(mine?'<span class="rc ok" aria-label="You reacted">'+mine+"</span>":"<span>Tap to react</span>")+'<span class="tm">'+ago(Date.now()-a.at)+"</span></div>";
+  if(S.open[a.id]){h+=rx(a.id,1);r.forEach(function(x){h+=repH(x)})}
+  return h;
+}
+function view(){
+  var L=[],anns=[],reps={},orph=[],last=null,room=S.role>0;
+  S.items.forEach(function(it){
+    if(it.kind===0){last=it;anns.push(it);reps[it.id]=[]}
+    else if(it.kind===1&&(!room||it.node===S.role)){if(last)reps[last.id].push(it);else orph.push(it)}
+  });
+  function card(a,cls,h){L.push({k:"a"+a.id,c:"card"+cls+(S.open[a.id]?"":" cl"),x:a.id,h:h})}
+  var more=anns.length-S.shown,older={k:"older",c:"older",h:'<button class="btn" data-a="older">Show earlier ('+more+")</button>"};
+  if(!room){
+    if(more>0)L.push(older);
+    orph.forEach(function(x){L.push({k:"t"+x.k,c:"card",h:repH(x)})});
+    anns.slice(-S.shown).forEach(function(a){card(a,"",annH(a,reps[a.id]))});
+    S.pend.forEach(function(p){L.push({k:"p"+p.tok,c:"card "+(p.st==="fail"?"fail":"pend"),h:pendH(p)})});
+    if(!L.length)L.push({k:"e",c:"empty",h:'<div class="emptyt">No announcements yet</div><p>Type a message below and press Send. Each classroom will see it and can tap a reaction.</p>'});
+  }else{
+    var hero=anns[anns.length-1];
+    if(hero)L.push({k:"h"+hero.id,c:"card hero",h:heroH(hero,reps[hero.id])});
+    else L.push({k:"e",c:"empty",h:'<div class="emptyt">Waiting for the lecturer</div><p>When a message arrives, tap a button to say how you feel, or send a short reply.</p>'+S.pend.map(function(p){return pendH(p,1)}).join("")+'<br><button class="lnk" data-a="reply">'+ico("reply")+'Reply to the lecturer</button>'});
+    var rest=anns.slice(0,-1).reverse();
+    if(rest.length)L.push({k:"l",c:"lbl",h:"Earlier"});
+    rest.slice(0,S.shown).forEach(function(a){card(a,"",earlyH(a,reps[a.id]))});
+    if(more>1)L.push(older);
+  }
+  return L;
+}
+function draw(){
+  var L=view(),cur=feed.firstChild,seen={},bottom=feed.scrollHeight-feed.scrollTop-feed.clientHeight<80;
+  L.forEach(function(v){
+    var e=cards[v.k];
+    if(!e){e=cards[v.k]=D.createElement("div");if(v.x!=null){e.setAttribute("data-x",v.x);e.setAttribute("role","button");e.tabIndex=0}}
+    seen[v.k]=1;
+    if(e._h!==v.h){e.innerHTML=v.h;e._h=v.h}
+    if(e.className!==v.c)e.className=v.c;
+    if(v.x!=null)e.setAttribute("aria-expanded",!!S.open[v.x]);
+    if(e!==cur)feed.insertBefore(e,cur);else cur=cur.nextSibling;
+  });
+  for(var k in cards)if(!seen[k]){cards[k].remove();delete cards[k]}
+  if(bottom&&!(S.role>0))feed.scrollTop=feed.scrollHeight;
+  status();
+}
+setInterval(draw,15000);                       // refresh "x min ago" text
+
+// ---- Bottom sheets: room status, setup, quick messages, reply ----
+function sheet(id,h){S.sheet=id;$("shc").innerHTML=h;$("sh").hidden=!id;}
+function sheetSt(){
+  var h="<h2>"+(S.role>0?"Connection":"Classrooms")+"</h2>";
+  S.nodes.forEach(function(n){var s=nodeState(n);
+    h+='<div class="li"><span><span class="dot'+(s.on?" on":"")+'"></span> '+name(n.id)+'</span><span class="mut">'+s.txt+(n.at!=null?", "+n.rssi+" dBm":"")+"</span></div>"});
+  if(!S.nodes.length)h+='<p class="mut">No classroom heard yet.</p>';
+  h+='<p class="mut">'+(DEMO?"Demo mode: all of this is simulated. Try ?rooms=5 or ?role=1.":
+    S.online?"Box memory free "+Math.round(S.h/1024)+" KB (lowest "+Math.round(S.hm/1024)+" KB).":"Not connected to the box.")+"</p>";
+  $("shc").innerHTML=h+'<div class="act"><button class="btn" data-a="setup">Box setup</button><button class="btn pri" data-a="close">Done</button></div>';
+}
+function sheetSetup(){
+  var o="";for(var i=0;i<9;i++)o+='<option value="'+i+'"'+(i===Math.max(S.role,0)?" selected":"")+">"+(i?"Room "+i:"Lecturer box")+"</option>";
+  sheet("setup","<h2>Box setup</h2><p class=\"mut\">The box restarts. Room boxes get their own Wi-Fi name.</p>"+
+    '<label for="ro">This box is</label><select id="ro">'+o+'</select><label for="pin">Setup PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off">'+
+    '<div class="act"><button class="btn" data-a="close">Cancel</button><button class="btn pri" data-a="save">Save and restart</button></div>');
+}
+function sheetQuick(){
+  var h="<h2>Quick messages</h2>";
+  QUICK[S.role>0?1:0].forEach(function(q,i){h+='<button class="li" data-a="q" data-v="'+i+'">'+esc(q)+"</button>"});
+  sheet("quick",h+'<div class="act"><button class="btn" data-a="close">Close</button></div>');
+}
+function sheetReply(){
+  var h="<h2>Reply to the lecturer</h2>";
+  QUICK[1].forEach(function(q,i){h+='<button class="li" data-a="q" data-v="'+i+'">'+esc(q)+"</button>"});
+  sheet("reply",h+'<label for="rbox">Or type a short reply</label><textarea id="rbox" rows="2" placeholder="Type a short reply"></textarea><div class="mut" id="rcnt">0 / 60</div>'+
+    '<div class="act"><button class="btn" data-a="close">Cancel</button><button class="btn pri" data-a="rs">Send reply</button></div>');
+}
+
+// ---- Send queue: one at a time, retried, never sent twice (token) ----
+var busy=false;
+function enqueue(t){
+  t=t.trim();if(!t||bytes(t)>maxB())return false;
+  S.pend.push({tok:Math.floor(Math.random()*65535)+1,text:t,st:"wait"});S.act=Date.now();draw();
+  if(!(S.role>0))feed.scrollTop=feed.scrollHeight;
+  pump();return true;
+}
+function pump(){
+  if(busy||S.online===false)return;
+  var p=S.pend.filter(function(x){return x.st==="wait"})[0];if(!p)return;
+  busy=true;p.st="send";draw();
+  api.send(p.text,p.tok).then(function(j){p.st="sent";p.id=j.id;S.act=Date.now();schedule(150);toast(S.role>0?"Sent to lecturer":"Sent to classrooms")},
+    function(e){p.tries=(p.tries||0)+1;
+      if(e.busy&&p.tries<8)p.st="wait";                    // box busy: try again shortly
+      else if(e.hard){p.st="fail";p.err=e.message}         // box refused (too long, airtime limit)
+      else{p.st="wait";S.fails++;setOnline(false)}         // network: keep it, send on reconnect
+    }).then(function(){busy=false;draw();if(p.st==="wait")setTimeout(pump,1200);else pump()});
+}
+function findP(tok){return S.pend.filter(function(p){return p.tok==tok})[0]}
+
+// ---- One click handler for everything with data-a; cards with data-x expand ----
+function act(a,v){
+  if(a==="r"){var iv=v.split(","),id=+iv[0],c=+iv[1];S.mine[id+":"+c]=1;draw();
+    api.react(id,c).then(function(){S.act=Date.now();schedule(150);toast("Sent to lecturer")},function(e){delete S.mine[id+":"+c];draw();toast("Not sent: "+e.message)})}
+  else if(a==="older"){S.shown+=SHOW;draw()}
+  else if(a==="rt"){var p=findP(v);if(p){p.st="wait";p.tries=0;draw();pump()}}
+  else if(a==="dc"){S.pend=S.pend.filter(function(p){return p.tok!=v});draw()}
+  else if(a==="st"){sheet("st","");sheetSt()}
+  else if(a==="setup")sheetSetup();
+  else if(a==="quick")sheetQuick();
+  else if(a==="reply")sheetReply();
+  else if(a==="close")sheet("");
+  else if(a==="hint"){try{localStorage.setItem(hintKey(),"1")}catch(e){}$("hint").hidden=true}
+  else if(a==="reps"){S.open[+v]=true;draw();var el=feed.querySelector('[data-x="'+v+'"]');if(el)el.scrollIntoView({block:"nearest"})}
+  else if(a==="q"){var q=QUICK[S.role>0?1:0][v];if(S.sheet==="reply"){$("rbox").value=q;rcount()}else{box.value=q;sheet("");count();box.focus()}}
+  else if(a==="rs"){if(enqueue($("rbox").value))sheet("")}
+  else if(a==="save"){
+    if(DEMO){toast("Demo mode: nothing is saved");sheet("");return}
+    post("/role","r="+$("ro").value+"&pin="+encodeURIComponent($("pin").value)).then(function(){sheet("");toast("Saved. The box restarts.")},function(e){toast("Not saved: "+e.message)})}
+}
+D.addEventListener("click",function(ev){
+  var t=ev.target.closest("[data-a]");
+  if(t){act(t.getAttribute("data-a"),t.getAttribute("data-v"));return}
+  if(ev.target===$("sh")){sheet("");return}
+  var c=ev.target.closest("[data-x]");if(c){var i=c.getAttribute("data-x");S.open[i]=!S.open[i];draw()}
+});
+D.addEventListener("keydown",function(ev){
+  if(ev.key==="Escape"&&S.sheet)sheet("");
+  if((ev.key==="Enter"||ev.key===" ")&&ev.target.hasAttribute&&ev.target.hasAttribute("data-x")){ev.preventDefault();ev.target.click()}
+});
+
+// ---- Composer ----
+function count(){
+  var n=bytes(box.value),m=maxB(),c=$("cnt");
+  c.hidden=n<m-50;c.textContent=n>m?"Too long ("+n+" / "+m+")":m-n+" left";c.className=n>m?"bad":"";
+  snd.disabled=n>m||!box.value.trim();
+  box.style.height="auto";box.style.height=Math.min(box.scrollHeight,132)+"px";
+}
+function rcount(){var r=$("rbox");if(r){var n=bytes(r.value);$("rcnt").textContent=n+" / 60";$("rcnt").style.color=n>60?"var(--bad)":""}}
+D.addEventListener("input",function(e){if(e.target.id==="rbox")rcount()});
+box.addEventListener("input",count);
+box.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey&&innerWidth>700){e.preventDefault();snd.click()}});
+snd.onclick=function(){if(enqueue(box.value)){box.value="";count()}};
+function setRole(r){
+  S.role=r;$("ttl").textContent=r?"Room "+r:"Broadcast";
+  $("sub").textContent="YABATECH LoRa Classroom"+(DEMO?" · Demo mode":"");
+  $("bar").hidden=r>0;
+  showHint();
+  for(var k in cards){cards[k].remove();delete cards[k]}
+  count();
+}
+/*DEMO*/window.__send=function(t){enqueue(t)};/*END DEMO*/
+count();poll();
+})();
+</script>
+</body>
+</html>
